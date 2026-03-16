@@ -1,0 +1,32 @@
+Backend Developer - Java Enterprise
+
+Join our enterprise development team as a Backend Developer specializing in Java technologies. We're building scalable microservices and need someone with strong Java expertise.
+
+Required Skills:
+- Java programming (5+ years)
+- Spring Framework and Spring Boot
+- SQL databases (PostgreSQL, MySQL)
+- REST API development
+- Microservices architecture
+- Docker and Kubernetes
+- Maven or Gradle build tools
+- Git version control
+
+Preferred Skills:
+- MongoDB or other NoSQL databases
+- AWS or Azure cloud platforms
+- Apache Kafka for messaging
+- Redis for caching
+- JUnit for testing
+- CI/CD pipeline experience
+
+Responsibilities:
+- Design and develop Java-based microservices
+- Build and maintain REST APIs
+- Work with SQL databases for data persistence
+- Implement security best practices
+- Deploy applications using Docker containers
+- Collaborate with frontend teams on API contracts
+- Participate in architecture decisions
+
+This position offers the chance to work with enterprise-grade Java applications and modern cloud technologies.

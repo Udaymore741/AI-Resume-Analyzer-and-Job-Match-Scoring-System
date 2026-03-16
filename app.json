@@ -1,0 +1,34 @@
+{
+  "name": "AI Resume Analyzer",
+  "description": "AI-powered resume analysis and job matching system using NLP techniques",
+  "repository": "https://github.com/yourusername/ai-resume-analyzer",
+  "logo": "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
+  "keywords": ["python", "flask", "ai", "nlp", "resume", "job-matching", "machine-learning"],
+  "image": "heroku/python",
+  "stack": "heroku-22",
+  "buildpacks": [
+    {
+      "url": "heroku/python"
+    }
+  ],
+  "env": {
+    "SECRET_KEY": {
+      "description": "A secret key for Flask sessions",
+      "generator": "secret"
+    },
+    "FLASK_ENV": {
+      "description": "Flask environment",
+      "value": "production"
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  },
+  "addons": [],
+  "scripts": {
+    "postdeploy": "echo 'Deployment completed successfully!'"
+  }
+}

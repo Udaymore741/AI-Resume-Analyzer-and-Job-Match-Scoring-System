@@ -1,0 +1,3 @@
+This is not a valid PDF file content. It's just plain text pretending to be a PDF.
+%PDF-1.4 (fake header)
+This should cause an error when trying to parse as PDF.

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Upload Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .upload-area { 
+            border: 2px dashed #ccc; 
+            padding: 40px; 
+            text-align: center; 
+            margin: 20px 0;
+            cursor: pointer;
+        }
+        .upload-area.dragover { 
+            border-color: #007bff; 
+            background-color: #f8f9fa; 
+        }
+        .form-group { margin: 20px 0; }
+        .btn { 
+            padding: 10px 20px; 
+            background: #007bff; 
+            color: white; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+        }
+        .btn:disabled { 
+            background: #6c757d; 
+            cursor: not-allowed; 
+        }
+        .alert { 
+            padding: 15px; 
+            margin: 20px 0; 
+            border-radius: 5px; 
+        }
+        .alert-info { 
+            background: #d1ecf1; 
+            border: 1px solid #bee5eb; 
+            color: #0c5460; 
+        }
+        #debug { 
+            background: #f8f9fa; 
+            padding: 15px; 
+            border-radius: 5px; 
+            margin: 20px 0; 
+            font-family: monospace; 
+            font-size: 12px; 
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 File Upload Test</h1>
+    
+    <form id="testForm" action="/analyze" method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <h3>Upload Resume</h3>
+            <div class="upload-area" id="uploadArea">
+                <p>📁 Drag & Drop your resume here or click to browse</p>
+                <input type="file" name="resume" id="resumeFile" style="display: none;" accept=".pdf,.docx,.doc" required>
+            </div>
+            <button type="button" id="browseBtn" class="btn">Browse Files</button>
+            <div id="fileInfo" style="display: none;" class="alert alert-info">
+                <strong>Selected:</strong> <span id="fileName"></span>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <h3>Job Description</h3>
+            <textarea name="job_description" rows="6" style="width: 100%; padding: 10px;" required>
+We are seeking a Python Developer with experience in machine learning.
+Required skills: Python, JavaScript, React, SQL, AWS, Docker, REST APIs.
+            </textarea>
+        </div>
+        
+        <div class="form-group">
+            <button type="submit" id="submitBtn" class="btn">🔍 Analyze Resume</button>
+        </div>
+    </form>
+    
+    <div id="debug">
+        <h4>Debug Info:</h4>
+        <div id="debugContent">Ready for file upload...</div>
+    </div>
+
+    <script>
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('resumeFile');
+        const browseBtn = document.getElementById('browseBtn');
+        const fileInfo = document.getElementById('fileInfo');
+        const fileName = document.getElementById('fileName');
+        const debugContent = document.getElementById('debugContent');
+        const testForm = document.getElementById('testForm');
+        
+        function log(message) {
+            console.log(message);
+            debugContent.innerHTML += '<br>' + new Date().toLocaleTimeString() + ': ' + message;
+        }
+        
+        // Prevent default drag behaviors
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, preventDefaults, false);
+            document.body.addEventListener(eventName, preventDefaults, false);
+        });
+        
+        // Highlight drop area when item is dragged over it
+        ['dragenter', 'dragover'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, highlight, false);
+        });
+        
+        ['dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, unhighlight, false);
+        });
+        
+        // Handle dropped files
+        uploadArea.addEventListener('drop', handleDrop, false);
+        
+        // Handle click to browse
+        uploadArea.addEventListener('click', (e) => {
+            e.preventDefault();
+            log('Upload area clicked');
+            fileInput.click();
+        });
+        
+        browseBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            log('Browse button clicked');
+            fileInput.click();
+        });
+        
+        fileInput.addEventListener('change', (e) => {
+            log('File input changed');
+            if (e.target.files.length > 0) {
+                showFileInfo(e.target.files[0]);
+            }
+        });
+        
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        
+        function highlight(e) {
+            uploadArea.classList.add('dragover');
+            log('Drag highlight');
+        }
+        
+        function unhighlight(e) {
+            uploadArea.classList.remove('dragover');
+            log('Drag unhighlight');
+        }
+        
+        function handleDrop(e) {
+            log('Files dropped');
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            
+            if (files.length > 0) {
+                log(`Dropped ${files.length} file(s)`);
+                fileInput.files = files;
+                showFileInfo(files[0]);
+            }
+        }
+        
+        function showFileInfo(file) {
+            log(`File selected: ${file.name} (${file.size} bytes, ${file.type})`);
+            fileName.textContent = `${file.name} (${formatFileSize(file.size)})`;
+            fileInfo.style.display = 'block';
+        }
+        
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+        
+        testForm.addEventListener('submit', (e) => {
+            log('Form submitted');
+            const formData = new FormData(testForm);
+            log(`Form data: resume=${formData.get('resume')?.name || 'none'}, job_description length=${formData.get('job_description')?.length || 0}`);
+        });
+        
+        log('Test page loaded');
+    </script>
+</body>
+</html>

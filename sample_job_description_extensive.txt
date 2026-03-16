@@ -1,0 +1,55 @@
+Senior Full Stack Architect - Enterprise Solutions
+
+We are seeking an exceptional Senior Full Stack Architect to lead the development of our next-generation enterprise platform. This role requires deep technical expertise across multiple domains and the ability to architect scalable, high-performance systems.
+
+Required Technical Skills:
+- Programming Languages: Python, Java, JavaScript, TypeScript, Go, Rust
+- Frontend Frameworks: React, Vue.js, Angular, Svelte
+- Backend Technologies: Node.js, Express.js, Django, Flask, Spring Boot
+- Databases: PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch, Cassandra
+- Cloud Platforms: AWS, Azure, Google Cloud Platform
+- DevOps Tools: Docker, Kubernetes, Terraform, Ansible
+- Message Queues: Apache Kafka, RabbitMQ, Amazon SQS
+- API Technologies: REST APIs, GraphQL, gRPC, WebSockets
+- Testing: Jest, Pytest, JUnit, Selenium, Cypress
+- Monitoring: Prometheus, Grafana, ELK Stack, Datadog
+
+Machine Learning & AI:
+- Machine Learning frameworks: TensorFlow, PyTorch, scikit-learn
+- Data Processing: Apache Spark, Pandas, NumPy
+- MLOps: MLflow, Kubeflow, SageMaker
+
+Architecture & Design:
+- Microservices architecture patterns
+- Event-driven architecture
+- Domain-driven design
+- CQRS and Event Sourcing
+- Distributed systems design
+- High availability and disaster recovery
+
+Security & Compliance:
+- OAuth 2.0, JWT, SAML
+- Encryption and PKI
+- GDPR and SOC 2 compliance
+- Penetration testing
+- Security auditing
+
+Preferred Skills:
+- Blockchain technologies
+- IoT and edge computing
+- Quantum computing basics
+- Advanced algorithms and data structures
+- Performance optimization
+- Scalability engineering
+
+Responsibilities:
+- Design enterprise-scale distributed systems
+- Lead technical architecture decisions
+- Mentor development teams across multiple projects
+- Implement best practices for security and performance
+- Collaborate with product managers and stakeholders
+- Drive technology strategy and innovation
+- Conduct technical reviews and code audits
+- Research and evaluate emerging technologies
+
+This is a senior leadership role offering the opportunity to shape the technical direction of our enterprise platform and work with cutting-edge technologies across the full technology stack.

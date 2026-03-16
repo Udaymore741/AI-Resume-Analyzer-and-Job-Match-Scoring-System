@@ -1,0 +1,47 @@
+JOHN DOE
+Software Developer
+
+CONTACT INFORMATION
+Email: john.doe@email.com
+Phone: (555) 123-4567
+Location: San Francisco, CA
+
+PROFESSIONAL SUMMARY
+Experienced software developer with 4 years of experience in Python development, web applications, and data analysis. Strong background in machine learning and database management.
+
+TECHNICAL SKILLS
+- Programming Languages: Python, JavaScript, Java
+- Web Development: React, HTML, CSS
+- Databases: SQL, PostgreSQL
+- Machine Learning: scikit-learn, data analysis
+- Tools: Git, Docker
+- Cloud: AWS basics
+
+PROFESSIONAL EXPERIENCE
+
+Senior Python Developer | TechCorp Inc. | 2022 - Present
+- Developed Python applications for data processing and analysis
+- Built REST APIs using Python Flask framework
+- Worked with SQL databases for data management
+- Implemented machine learning models using scikit-learn
+- Collaborated with frontend team using React
+
+Software Developer | StartupXYZ | 2020 - 2022
+- Created web applications using JavaScript and React
+- Developed backend services with Python
+- Managed PostgreSQL databases
+- Used Docker for application containerization
+- Worked in Agile development environment
+
+EDUCATION
+Bachelor of Science in Computer Science
+University of California, Berkeley | 2020
+
+PROJECTS
+- Customer Analytics Platform: Built machine learning models in Python for customer behavior analysis
+- E-commerce API: Developed REST APIs using Python and SQL databases
+- React Dashboard: Created interactive dashboards using React and JavaScript
+
+CERTIFICATIONS
+- AWS Certified Cloud Practitioner
+- Python Programming Certification

@@ -1,0 +1,4 @@
+# file: C:\Users\LENOVO\OneDrive\Desktop\AI Resume Analyzer and Job Match Scoring System\skill_extractor.py
+# hypothesis_version: 6.151.9
+
+['AWS', 'Docker', 'Java', 'JavaScript', 'Machine Learning', 'MongoDB', 'Node.js', 'Python', 'REST APIs', 'React', 'SQL', '\\bapi\\b', '\\baws\\b', '\\bcontainer\\b', '\\bcontainerization\\b', '\\bdocker\\b', '\\bjava\\b', '\\bjava\\s+\\d+\\b', '\\bjavascript\\b', '\\bjs\\b', '\\bkeras\\b', '\\bml\\b', '\\bmongo\\b', '\\bmongodb\\b', '\\bmysql\\b', '\\bnode\\.?js\\b', '\\bnodejs\\b', '\\bpostgresql\\b', '\\bpy\\b', '\\bpython\\b', '\\bpytorch\\b', '\\breact\\.js\\b', '\\breact\\b', '\\breactjs\\b', '\\brest\\b', '\\brest\\s+api\\b', '\\brestful\\b', '\\bscikit-learn\\b', '\\bsql\\b', '\\bsqlite\\b', '\\btensorflow\\b']

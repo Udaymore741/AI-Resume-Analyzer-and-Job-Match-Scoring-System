@@ -1,0 +1,29 @@
+Senior Python Developer - Machine Learning Team
+
+We are seeking an experienced Python Developer to join our Machine Learning team. The ideal candidate will have strong experience in Python programming, machine learning algorithms, and web development.
+
+Required Skills:
+- Python programming (3+ years)
+- Machine Learning frameworks (scikit-learn, TensorFlow)
+- JavaScript and React for frontend development
+- SQL database management
+- REST API development and integration
+- AWS cloud services
+- Docker containerization
+- Node.js for backend services
+
+Preferred Skills:
+- MongoDB experience
+- Data analysis and visualization
+- Agile development methodologies
+- Git version control
+
+Responsibilities:
+- Develop and maintain machine learning models
+- Build REST APIs for model deployment
+- Collaborate with frontend developers using React
+- Manage data pipelines and SQL databases
+- Deploy applications using Docker and AWS
+- Write clean, maintainable Python code
+
+This is an excellent opportunity to work with cutting-edge machine learning technologies in a collaborative environment.

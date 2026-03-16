@@ -1,0 +1,49 @@
+JANE SMITH
+Full Stack Developer
+
+CONTACT INFORMATION
+Email: jane.smith@email.com
+Phone: (555) 987-6543
+Location: New York, NY
+
+PROFESSIONAL SUMMARY
+Versatile full stack developer with 5 years of experience in web development, database design, and cloud deployment. Expertise in modern JavaScript frameworks and backend technologies.
+
+TECHNICAL SKILLS
+- Programming Languages: JavaScript, TypeScript, Python
+- Frontend: React, Vue.js, HTML5, CSS3
+- Backend: Node.js, Express.js, Python Flask
+- Databases: MongoDB, PostgreSQL, Redis
+- Cloud: AWS, Azure, Docker
+- DevOps: Kubernetes, CI/CD pipelines
+- APIs: REST APIs, GraphQL
+
+PROFESSIONAL EXPERIENCE
+
+Lead Full Stack Developer | WebTech Solutions | 2021 - Present
+- Architected and developed scalable web applications using React and Node.js
+- Designed and implemented REST APIs and GraphQL endpoints
+- Managed MongoDB and PostgreSQL databases
+- Deployed applications on AWS using Docker and Kubernetes
+- Led a team of 4 developers in agile environment
+
+Full Stack Developer | Digital Agency | 2019 - 2021
+- Built responsive web applications using React and Vue.js
+- Developed backend services with Node.js and Express
+- Integrated third-party APIs and payment systems
+- Worked with MongoDB for data storage
+- Implemented automated testing and CI/CD pipelines
+
+EDUCATION
+Master of Science in Software Engineering
+New York University | 2019
+
+PROJECTS
+- E-commerce Platform: Built full-stack application with React, Node.js, and MongoDB
+- Real-time Chat Application: Developed using WebSockets, React, and Redis
+- Microservices Architecture: Designed scalable system using Docker and Kubernetes
+
+CERTIFICATIONS
+- AWS Solutions Architect Associate
+- MongoDB Certified Developer
+- Kubernetes Application Developer

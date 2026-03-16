@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Results - AI Resume Analyzer{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <!-- Header with file info -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3><i class="fas fa-chart-line text-primary"></i> Analysis Results</h3>
+            <div>
+                <small class="text-muted">
+                    <i class="fas fa-file"></i> {{ filename }}
+                </small>
+                <a href="{{ url_for('index') }}" class="btn btn-outline-primary btn-sm ms-2">
+                    <i class="fas fa-plus"></i> New Analysis
+                </a>
+            </div>
+        </div>
+
+        <!-- Match Score Section -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center">
+                        {% set score = results.match_score %}
+                        {% if score >= 80 %}
+                            {% set score_color = 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)' %}
+                            {% set score_icon = 'fas fa-star' %}
+                        {% elif score >= 60 %}
+                            {% set score_color = 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)' %}
+                            {% set score_icon = 'fas fa-thumbs-up' %}
+                        {% elif score >= 40 %}
+                            {% set score_color = 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)' %}
+                            {% set score_icon = 'fas fa-balance-scale' %}
+                        {% else %}
+                            {% set score_color = 'linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%)' %}
+                            {% set score_icon = 'fas fa-exclamation-triangle' %}
+                        {% endif %}
+                        
+                        <div class="score-circle" style="background: {{ score_color }};">
+                            {{ "%.1f"|format(score) }}%
+                        </div>
+                        <h5><i class="{{ score_icon }}"></i> Job Match Score</h5>
+                        <p class="text-muted">
+                            {% if score >= 80 %}
+                                Excellent match! Strong alignment with job requirements.
+                            {% elif score >= 60 %}
+                                Good match! Most requirements are met.
+                            {% elif score >= 40 %}
+                                Moderate match. Some improvements needed.
+                            {% else %}
+                                Low match. Significant improvements recommended.
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-8">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <h5><i class="fas fa-lightbulb text-warning"></i> Key Insights</h5>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="text-center p-3">
+                                    <h3 class="text-primary">{{ results.resume_skills|length }}</h3>
+                                    <small class="text-muted">Skills Detected</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="text-center p-3">
+                                    <h3 class="text-danger">{{ results.missing_skills|length }}</h3>
+                                    <small class="text-muted">Skills Missing</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="progress mb-3" style="height: 8px;">
+                            {% set total_skills = results.resume_skills|length + results.missing_skills|length %}
+                            {% if total_skills > 0 %}
+                                {% set skill_percentage = (results.resume_skills|length / total_skills * 100)|round %}
+                            {% else %}
+                                {% set skill_percentage = 0 %}
+                            {% endif %}
+                            <div class="progress-bar" style="width: {{ skill_percentage }}%; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                        </div>
+                        <small class="text-muted">
+                            {{ skill_percentage }}% of identified skills are present in your resume
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skills Analysis -->
+        <div class="row mb-4">
+            <!-- Detected Skills -->
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header bg-transparent border-0">
+                        <h5 class="mb-0">
+                            <i class="fas fa-check-circle text-success"></i> 
+                            Detected Skills ({{ results.resume_skills|length }})
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {% if results.resume_skills %}
+                            <div class="mb-3">
+                                {% for skill in results.resume_skills %}
+                                    <span class="skill-badge">
+                                        <i class="fas fa-check"></i> {{ skill }}
+                                    </span>
+                                {% endfor %}
+                            </div>
+                            <small class="text-muted">
+                                <i class="fas fa-info-circle"></i> 
+                                These skills were found in your resume
+                            </small>
+                        {% else %}
+                            <div class="text-center text-muted py-4">
+                                <i class="fas fa-search fa-2x mb-3"></i>
+                                <p>No technical skills detected in your resume.</p>
+                                <small>Consider adding more specific technical skills and keywords.</small>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Missing Skills -->
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header bg-transparent border-0">
+                        <h5 class="mb-0">
+                            <i class="fas fa-exclamation-circle text-warning"></i> 
+                            Missing Skills ({{ results.missing_skills|length }})
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {% if results.missing_skills %}
+                            <div class="mb-3">
+                                {% for skill in results.missing_skills %}
+                                    <span class="missing-skill-badge">
+                                        <i class="fas fa-plus"></i> {{ skill }}
+                                    </span>
+                                {% endfor %}
+                            </div>
+                            <small class="text-muted">
+                                <i class="fas fa-info-circle"></i> 
+                                These skills are mentioned in the job description but not found in your resume
+                            </small>
+                        {% else %}
+                            <div class="text-center text-success py-4">
+                                <i class="fas fa-trophy fa-2x mb-3"></i>
+                                <p>All required skills are present!</p>
+                                <small>Your resume covers all the technical skills mentioned in the job description.</small>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Improvement Suggestions -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-transparent border-0">
+                <h5 class="mb-0">
+                    <i class="fas fa-rocket text-primary"></i> 
+                    Improvement Suggestions
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if results.suggestions %}
+                    <div class="row">
+                        {% for suggestion in results.suggestions %}
+                            <div class="col-12 mb-3">
+                                <div class="d-flex align-items-start">
+                                    <div class="flex-shrink-0">
+                                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 30px; height: 30px; font-size: 0.8rem;">
+                                            {{ loop.index }}
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <p class="mb-0">{{ suggestion }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-4">
+                        <i class="fas fa-check-circle fa-2x mb-3"></i>
+                        <p>No specific suggestions at this time.</p>
+                        <small>Your resume appears to be well-aligned with the job requirements.</small>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="text-center">
+            <a href="{{ url_for('index') }}" class="btn btn-primary me-2">
+                <i class="fas fa-plus"></i> Analyze Another Resume
+            </a>
+            <button class="btn btn-outline-secondary" onclick="window.print()">
+                <i class="fas fa-print"></i> Print Results
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Print Styles -->
+<style media="print">
+    .btn, .card-header, .bg-transparent { display: none !important; }
+    .main-container { box-shadow: none !important; }
+    body { background: white !important; }
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Add some interactivity
+document.addEventListener('DOMContentLoaded', function() {
+    // Animate skill badges
+    const skillBadges = document.querySelectorAll('.skill-badge, .missing-skill-badge');
+    skillBadges.forEach((badge, index) => {
+        setTimeout(() => {
+            badge.style.opacity = '0';
+            badge.style.transform = 'translateY(20px)';
+            badge.style.transition = 'all 0.3s ease';
+            
+            setTimeout(() => {
+                badge.style.opacity = '1';
+                badge.style.transform = 'translateY(0)';
+            }, 50);
+        }, index * 100);
+    });
+});
+</script>
+{% endblock %}

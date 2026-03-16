@@ -1,0 +1,31 @@
+Frontend Developer - React Specialist
+
+We are looking for a talented Frontend Developer to join our dynamic team. The ideal candidate will have extensive experience with modern JavaScript frameworks and a passion for creating exceptional user experiences.
+
+Required Skills:
+- JavaScript and TypeScript (4+ years)
+- React.js and Redux for state management
+- HTML5, CSS3, and responsive design
+- Node.js for full-stack development
+- MongoDB for database operations
+- REST API integration and development
+- Git version control
+- Agile development methodologies
+
+Preferred Skills:
+- Vue.js or Angular experience
+- GraphQL knowledge
+- Docker containerization
+- AWS cloud services
+- Automated testing (Jest, Cypress)
+- UI/UX design principles
+
+Responsibilities:
+- Develop responsive web applications using React
+- Collaborate with backend developers on API integration
+- Implement modern JavaScript features and best practices
+- Work with designers to create pixel-perfect interfaces
+- Optimize applications for performance and scalability
+- Participate in code reviews and team meetings
+
+This role offers the opportunity to work on cutting-edge web applications with a focus on user experience and modern development practices.

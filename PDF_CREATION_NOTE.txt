@@ -1,0 +1,15 @@
+
+PDF Creation Note:
+==================
+
+To create the sample_resume.pdf file, you can either:
+
+1. Install reportlab and run the create_sample_pdf.py script:
+   pip install reportlab
+   python create_sample_pdf.py
+
+2. Manually create a PDF from the content in sample_resume_content.txt
+
+3. Use any PDF creation tool to convert the text content to PDF
+
+The sample_resume_content.txt file contains the resume content that should be in the PDF.
